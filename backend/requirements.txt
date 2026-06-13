@@ -1,0 +1,13 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+pydantic>=2.6
+numpy>=1.26
+requests>=2.31
+python-dotenv>=1.0
+# Entity resolution upgrade path (optional until you wire Splink):
+# splink>=4.0
+# Live trade ingestion convenience (optional; raw REST also works):
+# comtradeapicall>=0.5
+pytest>=8.0

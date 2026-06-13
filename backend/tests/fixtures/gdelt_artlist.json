@@ -1,0 +1,31 @@
+{
+  "articles": [
+    {
+      "url": "https://www.news24.com/example-1",
+      "url_mobile": "",
+      "title": "Acme Holdings faces probe over supplier payments",
+      "seendate": "20260510T084500Z",
+      "socialimage": "",
+      "domain": "news24.com",
+      "language": "English",
+      "sourcecountry": "SF"
+    },
+    {
+      "url": "https://www.iol.co.za/example-2",
+      "url_mobile": "",
+      "title": "Regulator questions Acme Holdings board",
+      "seendate": "20260512T120000Z",
+      "socialimage": "",
+      "domain": "iol.co.za",
+      "language": "English",
+      "sourcecountry": "SF"
+    },
+    {
+      "url": "https://broken.example/no-date",
+      "title": "Article with malformed date",
+      "seendate": "not-a-date",
+      "domain": "broken.example",
+      "sourcecountry": "SF"
+    }
+  ]
+}

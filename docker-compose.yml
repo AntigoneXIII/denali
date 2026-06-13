@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: risk
+      POSTGRES_PASSWORD: risk
+      POSTGRES_DB: sarisk
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+      - ./backend/migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U risk -d sarisk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── Optional: self-hosted OpenSanctions matching API (yente). ──────────────
+  # Requires a bulk-data licence for commercial use. Uncomment to run locally,
+  # then set OPENSANCTIONS_BASE=http://localhost:8001 in your .env.
+  #
+  # index:
+  #   image: elasticsearch:8.13.4
+  #   environment:
+  #     - discovery.type=single-node
+  #     - xpack.security.enabled=false
+  #     - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+  #   ulimits:
+  #     memlock: { soft: -1, hard: -1 }
+  #
+  # yente:
+  #   image: ghcr.io/opensanctions/yente:latest
+  #   depends_on: [index]
+  #   environment:
+  #     YENTE_INDEX_TYPE: elasticsearch
+  #     YENTE_INDEX_HOSTS: http://index:9200
+  #   ports:
+  #     - "8001:8000"

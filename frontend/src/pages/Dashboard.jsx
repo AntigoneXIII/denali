@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Wordmark from "../components/Wordmark";
 import { listEntities, mapPoints } from "../api";
 import { riskColor, band } from "../lib/risk";
 import SearchBar from "../components/SearchBar";
@@ -9,13 +10,7 @@ function Rail({ nav, entities }) {
   const top = entities.slice(0, 6);
   return (
     <aside className="rail">
-      <div className="brand" style={{ cursor: "pointer" }} onClick={() => nav("/")}>
-        <div className="brand-mark" />
-        <div>
-          <div className="brand-name">denali</div>
-          <div className="brand-sub">Risk Console</div>
-        </div>
-      </div>
+      <Wordmark onClick={() => nav("/")} sub="Risk Console" height={22} />
       <SearchBar onSelect={(id) => nav(`/app/entity/${id}`)} />
       <button className="btn ghost sm" style={{ width: "100%", marginTop: 12 }} onClick={() => nav("/app/currency")}>
         Currency tracker →

@@ -11,10 +11,10 @@
   --faint: #8c7aa6;
 
   /* ── brand vermilion ── */
-  --flame: #fb3a0e;
-  --flame-2: #ff5a23;
+  --flame: #f83000;
+  --flame-2: #ff552b;
   --signal: var(--flame);
-  --signal-dim: #b3300f;
+  --signal-dim: #c12500;
 
   /* ── flame gradient stops ── */
   --g-yellow: #ffd15a;
@@ -149,15 +149,11 @@ a:hover { color: var(--flame-2); }
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 
-/* ── wordmark ── */
-.wordmark { display: flex; align-items: center; gap: 11px; cursor: pointer; user-select: none; }
-.wordmark-mark {
-  width: 26px; height: 26px; border-radius: 7px;
-  background: radial-gradient(120% 120% at 30% 120%, var(--g-yellow), var(--g-orange) 45%, var(--g-red) 85%);
-}
-.wordmark-text { display: flex; flex-direction: column; line-height: 1; }
-.wordmark-name { font-family: var(--display); font-weight: 800; font-size: 21px; letter-spacing: -0.04em; color: var(--flame); }
-.wordmark-sub { font-family: var(--display); font-weight: 700; font-size: 9px; letter-spacing: 0.22em; color: var(--text); margin-top: 3px; }
+/* ── wordmark (official logo asset) ── */
+.wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; user-select: none; }
+.wordmark.is-link { cursor: pointer; }
+.wordmark-img { display: block; width: auto; }
+.wordmark-sub2 { font-family: var(--display); font-weight: 700; font-size: 9px; letter-spacing: 0.22em; color: var(--text); }
 
 /* ── buttons ── */
 .btn {
@@ -208,11 +204,9 @@ a:hover { color: var(--flame-2); }
 .scale-labels span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .scale-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
 
-/* ── currency motif ── */
-.currency-motif { position: relative; height: 200px; user-select: none; }
-.currency-motif span {
-  position: absolute; font-family: var(--display); font-weight: 900; color: var(--flame); line-height: 0.8;
-}
+/* ── currency motif (brand asset) ── */
+.currency-motif { position: relative; display: flex; align-items: center; justify-content: center; padding: 26px; }
+.currency-motif img { width: auto; max-width: 64%; max-height: 190px; object-fit: contain; }
 
 /* ── FX board ── */
 .fx-board { display: flex; flex-direction: column; }

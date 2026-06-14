@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import Wordmark from "../components/Wordmark";
 import { getEntity } from "../api";
 import { riskColor, band } from "../lib/risk";
 import RiskArc from "../components/RiskArc";
@@ -25,13 +26,7 @@ export default function EntityDetail() {
   return (
     <div className="shell">
       <aside className="rail">
-        <div className="brand" style={{ cursor: "pointer" }} onClick={() => nav("/")}>
-          <div className="brand-mark" />
-          <div>
-            <div className="brand-name">denali</div>
-            <div className="brand-sub">Risk Console</div>
-          </div>
-        </div>
+        <Wordmark onClick={() => nav("/")} sub="Risk Console" height={22} />
         <button className="btn ghost" style={{ width: "100%" }} onClick={() => nav("/app")}>← Back to console</button>
         <hr className="divider" />
         <RiskArc score={sd.total_score} />

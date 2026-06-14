@@ -1,41 +1,13 @@
 import { FX, FX_EXPOSURE, sparkPath } from "../lib/fx";
 import { riskColor } from "../lib/risk";
 
-// Overlapping currency-symbol motif (the brand's typographic mark for the
-// currency tracker).
-const GLYPHS = [
-  { c: "$", size: 150, x: "30%", y: "8%", rot: -8, o: 1 },
-  { c: "€", size: 190, x: "44%", y: "0%", rot: 6, o: 1 },
-  { c: "¥", size: 150, x: "60%", y: "10%", rot: -4, o: 0.92 },
-  { c: "R", size: 130, x: "52%", y: "44%", rot: 8, o: 0.5 },
-  { c: "£", size: 140, x: "38%", y: "40%", rot: -10, o: 0.85 },
-  { c: "₿", size: 120, x: "64%", y: "46%", rot: 12, o: 0.7 },
-];
-
+// The currency-symbol motif (official brand asset, transparent background).
 export function CurrencyMotif() {
   return (
     <div className="currency-motif" aria-hidden="true">
-      {GLYPHS.map((g, i) => (
-        <span
-          key={i}
-          style={{
-            fontSize: g.size,
-            left: g.x,
-            top: g.y,
-            opacity: g.o,
-            transform: `rotate(${g.rot}deg)`,
-          }}
-        >
-          {g.c}
-        </span>
-      ))}
+      <img src="/denali-currency.png" alt="" />
     </div>
   );
-}
-
-function changeColor(ch) {
-  // up = cool teal, down = brand flame (purely directional, not good/bad)
-  return ch >= 0 ? "var(--risk-low)" : "var(--flame)";
 }
 
 export function FxBoard({ rows = FX }) {

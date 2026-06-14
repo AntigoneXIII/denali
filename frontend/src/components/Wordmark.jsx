@@ -1,13 +1,10 @@
-// Denali wordmark lockup. Swap the text node for the official logo SVG when
-// you have it — the mark + "DATA SOLUTIONS" tracking match the brand sheet.
-export default function Wordmark({ onClick, sub = "DATA SOLUTIONS" }) {
+// Denali wordmark — the official logo asset (recolored to the brand token,
+// transparent background) served from /public.
+export default function Wordmark({ onClick, sub = "DATA SOLUTIONS", height = 26 }) {
   return (
-    <div className="wordmark" onClick={onClick} role={onClick ? "button" : undefined}>
-      <div className="wordmark-mark" />
-      <div className="wordmark-text">
-        <span className="wordmark-name">denali</span>
-        {sub && <span className="wordmark-sub">{sub}</span>}
-      </div>
+    <div className={`wordmark ${onClick ? "is-link" : ""}`} onClick={onClick} role={onClick ? "button" : undefined}>
+      <img src="/denali-logo.png" alt="Denali" className="wordmark-img" style={{ height }} />
+      {sub && <span className="wordmark-sub2">{sub}</span>}
     </div>
   );
 }

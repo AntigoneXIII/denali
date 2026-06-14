@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import Wordmark from "../components/Wordmark";
 import { CurrencyMotif, FxBoard, CurrencyExposure } from "../components/CurrencyTracker";
 
 export default function CurrencyPage() {
@@ -6,13 +7,7 @@ export default function CurrencyPage() {
   return (
     <div className="shell">
       <aside className="rail">
-        <div className="brand" style={{ cursor: "pointer" }} onClick={() => nav("/")}>
-          <div className="brand-mark" />
-          <div>
-            <div className="brand-name">denali</div>
-            <div className="brand-sub">Currency</div>
-          </div>
-        </div>
+        <Wordmark onClick={() => nav("/")} sub="Currency" height={22} />
         <button className="btn ghost sm" style={{ width: "100%" }} onClick={() => nav("/app")}>← Back to console</button>
         <hr className="divider" />
         <p style={{ color: "var(--muted)", fontSize: 13 }}>

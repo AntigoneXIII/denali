@@ -5,12 +5,14 @@ import { getEntity } from "../api";
 import { riskColor, band } from "../lib/risk";
 import RiskArc from "../components/RiskArc";
 import ComponentBars from "../components/ComponentBars";
+import RadarChart from "../components/RadarChart";
 import SignalFeed from "../components/SignalFeed";
+import ToneTimeline from "../components/ToneTimeline";
 import NetworkGraph from "../components/NetworkGraph";
 
 export default function EntityDetail() {
   const { id } = useParams();
-  const nav = useNavigate();
+  const nav     = useNavigate();
   const [e, setE] = useState(null);
 
   useEffect(() => {
@@ -20,7 +22,7 @@ export default function EntityDetail() {
 
   if (!e) return <div className="main" style={{ color: "var(--muted)" }}>Loading dossier…</div>;
 
-  const sd = e.score_detail || { total_score: e.score, components: e.components, explanation: [] };
+  const sd   = e.score_detail || { total_score: e.score, components: e.components, explanation: [] };
   const meta = e.metadata || {};
 
   return (
@@ -46,31 +48,76 @@ export default function EntityDetail() {
           <span style={{ color: riskColor(sd.total_score) }}>{band(sd.total_score).toUpperCase()}</span>
         </div>
 
-        <div className="grid-2">
+        {/* ── Score breakdown + Radar ── */}
+        <div className="grid-2" style={{ marginBottom: 18 }}>
           <div className="panel">
-            <div className="panel-head"><h3 style={{ fontSize: 15 }}>Score breakdown</h3><span className="eyebrow">weighted</span></div>
-            <div className="panel-body"><ComponentBars components={sd.components} /></div>
+            <div className="panel-head">
+              <h3 style={{ fontSize: 15 }}>Score breakdown</h3>
+              <span className="eyebrow">weighted signals</span>
+            </div>
+            <div className="panel-body">
+              <ComponentBars components={sd.components} />
+            </div>
           </div>
           <div className="panel">
-            <div className="panel-head"><h3 style={{ fontSize: 15 }}>Linked entities</h3><span className="eyebrow">1-hop</span></div>
+            <div className="panel-head">
+              <h3 style={{ fontSize: 15 }}>Signal radar</h3>
+              <span className="eyebrow">5 dimensions</span>
+            </div>
             <div className="panel-body">
-              <NetworkGraph graph={e.graph} focusId={e.id} onSelect={(nid) => nav(`/app/entity/${nid}`)} />
+              <RadarChart components={sd.components} size={210} />
             </div>
           </div>
         </div>
 
-        <div className="panel" style={{ marginTop: 18 }}>
-          <div className="panel-head"><h3 style={{ fontSize: 15 }}>Signal feed</h3><span className="eyebrow">adverse media · tone</span></div>
-          <div className="panel-body"><SignalFeed events={e.events} /></div>
+        {/* ── Network + Signal feed ── */}
+        <div className="grid-2" style={{ marginBottom: 18 }}>
+          <div className="panel">
+            <div className="panel-head">
+              <h3 style={{ fontSize: 15 }}>Linked entities</h3>
+              <span className="eyebrow">1-hop network</span>
+            </div>
+            <div className="panel-body">
+              <NetworkGraph graph={e.graph} focusId={e.id} onSelect={(nid) => nav(`/app/entity/${nid}`)} />
+            </div>
+          </div>
+          <div className="panel">
+            <div className="panel-head">
+              <h3 style={{ fontSize: 15 }}>Signal feed</h3>
+              <span className="eyebrow">adverse media · tone</span>
+            </div>
+            <div className="panel-body">
+              <SignalFeed events={e.events} />
+            </div>
+          </div>
         </div>
 
+        {/* ── Tone timeline ── */}
+        {e.events && e.events.length >= 2 && (
+          <div className="panel" style={{ marginBottom: 18 }}>
+            <div className="panel-head">
+              <h3 style={{ fontSize: 15 }}>Media tone history</h3>
+              <span className="eyebrow">negative → riskier</span>
+            </div>
+            <div className="panel-body">
+              <ToneTimeline events={e.events} />
+            </div>
+          </div>
+        )}
+
+        {/* ── Top evidence ── */}
         {sd.explanation && sd.explanation.length > 0 && (
-          <div className="panel" style={{ marginTop: 18 }}>
-            <div className="panel-head"><h3 style={{ fontSize: 15 }}>Why this score</h3><span className="eyebrow">top evidence</span></div>
+          <div className="panel">
+            <div className="panel-head">
+              <h3 style={{ fontSize: 15 }}>Why this score</h3>
+              <span className="eyebrow">top evidence</span>
+            </div>
             <div className="panel-body">
               {sd.explanation.map((x, i) => (
                 <div className="feed-row" key={i}>
-                  <span className="feed-tone" style={{ color: riskColor(Math.max(0, -(x.tone ?? 0) * 10)) }}>{x.tone == null ? "—" : x.tone.toFixed(1)}</span>
+                  <span className="feed-tone" style={{ color: riskColor(Math.max(0, -(x.tone ?? 0) * 10)) }}>
+                    {x.tone == null ? "—" : x.tone.toFixed(1)}
+                  </span>
                   <span style={{ fontSize: 13.5 }}>{x.title}</span>
                   <span />
                 </div>

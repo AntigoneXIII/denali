@@ -3,7 +3,10 @@ import Wordmark from "../components/Wordmark";
 import GradientBlob from "../components/GradientBlob";
 import Reveal from "../components/Reveal";
 import { CurrencyMotif, FxBoard } from "../components/CurrencyTracker";
+import LiveTicker from "../components/LiveTicker";
+import SectorMatrix from "../components/SectorMatrix";
 import { riskColor } from "../lib/risk";
+import { DEMO_ENTITIES } from "../lib/seed";
 
 const SIGNALS = [
   ["35%", "Sanctions / PEP", "OpenSanctions screening plus proximity to flagged entities across the ownership graph."],
@@ -14,9 +17,9 @@ const SIGNALS = [
 ];
 
 const BANDS = [
-  ["Low", "0–24", 12],
-  ["Moderate", "25–49", 40],
-  ["Elevated", "50–74", 65],
+  ["Low",      "0–24",   12],
+  ["Moderate", "25–49",  40],
+  ["Elevated", "50–74",  65],
   ["Critical", "75–100", 90],
 ];
 
@@ -57,8 +60,21 @@ export default function Landing() {
         </div>
       </header>
 
+      {/* ── live intel ticker ── */}
+      <section className="section" style={{ paddingTop: 0, paddingBottom: "clamp(52px, 8vw, 100px)" }}>
+        <div className="container">
+          <Reveal><div className="eyebrow section-eyebrow">Live intelligence</div></Reveal>
+          <Reveal delay={60}>
+            <h2 className="section-title" style={{ marginBottom: 32 }}>Signals, as they land.</h2>
+          </Reveal>
+          <Reveal delay={120}>
+            <LiveTicker />
+          </Reveal>
+        </div>
+      </section>
+
       {/* ── what it sees ── */}
-      <section className="section">
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <Reveal><div className="eyebrow section-eyebrow">What Denali sees</div></Reveal>
           <Reveal delay={60}>
@@ -82,6 +98,33 @@ export default function Landing() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── sector risk matrix ── */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal><div className="eyebrow section-eyebrow">Risk distribution</div></Reveal>
+          <Reveal delay={60}>
+            <h2 className="section-title">See the whole portfolio.</h2>
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="section-lead">
+              The sector matrix maps every monitored counterparty to a risk band at a glance —
+              so compliance teams can triage before they drill.
+            </p>
+          </Reveal>
+          <Reveal delay={200}>
+            <div className="panel" style={{ marginTop: 40 }}>
+              <div className="panel-head">
+                <h3 style={{ fontSize: 15 }}>Sector risk matrix</h3>
+                <span className="eyebrow">demo portfolio · {DEMO_ENTITIES.length} entities</span>
+              </div>
+              <div className="panel-body">
+                <SectorMatrix entities={DEMO_ENTITIES} />
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

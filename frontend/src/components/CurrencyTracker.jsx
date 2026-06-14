@@ -10,6 +10,10 @@ export function CurrencyMotif() {
   );
 }
 
+function changeColor(ch) {
+  return ch >= 0 ? "var(--risk-low)" : "var(--flame)";
+}
+
 export function FxBoard({ rows = FX }) {
   return (
     <div className="fx-board">

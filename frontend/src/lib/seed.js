@@ -37,7 +37,7 @@ export const DEMO_ENTITIES = [
     metadata: { city: "Cape Town" },
     components: { sanctions: 0.0, media: 0.0, trade: 51.6, ops: 35.0, network: 0.0 },
     explanation: [] },
-  { id: 6, canonical_name: "Veld Capital Partners", sector: "financial", country_iso2: "ZA", lat: -26.105, lon: 28.053, score: 24.3, band: "low",
+  { id: 6, canonical_name: "Tugela Capital Partners", sector: "financial", country_iso2: "ZA", lat: -26.105, lon: 28.053, score: 24.3, band: "low",
     metadata: { city: "Sandton" },
     components: { sanctions: 27.0, media: 0.0, trade: 29.0, ops: 9.0, network: 41.0 },
     explanation: [] },

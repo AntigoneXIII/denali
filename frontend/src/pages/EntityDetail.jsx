@@ -28,7 +28,7 @@ export default function EntityDetail() {
         <div className="brand" style={{ cursor: "pointer" }} onClick={() => nav("/")}>
           <div className="brand-mark" />
           <div>
-            <div className="brand-name">Veld</div>
+            <div className="brand-name">denali</div>
             <div className="brand-sub">Risk Console</div>
           </div>
         </div>

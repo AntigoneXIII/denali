@@ -26,7 +26,7 @@ ENTITIES = [
     ("Acme Holdings (Pty) Ltd", "mining", "Rustenburg", -25.667, 27.242, 0.58, 1, [0.78, 0.22], 0.74),
     ("Cape Coastal Foods", "agriculture", "Cape Town", -33.925, 18.424, 0.0, None, [0.4, 0.35, 0.25], 0.55),
     ("Durban Port Logistics", "logistics", "Durban", -29.871, 31.025, 0.0, 2, [0.45, 0.3, 0.25], 0.3),
-    ("Veld Capital Partners", "financial", "Sandton", -26.105, 28.053, 0.0, 3, [0.6, 0.4], 0.1),
+    ("Tugela Capital Partners", "financial", "Sandton", -26.105, 28.053, 0.0, 3, [0.6, 0.4], 0.1),
     ("Highveld Steelworks", "manufacturing", "eMalahleni", -25.873, 29.234, 0.0, 1, [0.82, 0.18], 0.69),
     ("Kalahari Resources", "mining", "Kuruman", -27.452, 23.432, 0.71, None, [0.9, 0.1], 0.81),
     ("Table Bay Telecom", "telecoms", "Cape Town", -33.918, 18.423, 0.0, None, [0.33, 0.33, 0.34], 0.05),
@@ -38,7 +38,7 @@ EDGES = [
     ("Acme Holdings (Pty) Ltd", "Kalahari Resources", "trades_with", 0.9),
     ("Acme Holdings (Pty) Ltd", "Highveld Steelworks", "owns", 0.7),
     ("Transnet SOC Ltd", "Durban Port Logistics", "trades_with", 0.8),
-    ("Veld Capital Partners", "Acme Holdings (Pty) Ltd", "owns", 0.4),
+    ("Tugela Capital Partners", "Acme Holdings (Pty) Ltd", "owns", 0.4),
     ("Highveld Steelworks", "Sasol Limited", "trades_with", 0.5),
     ("Durban Port Logistics", "Cape Coastal Foods", "trades_with", 0.6),
 ]
@@ -105,7 +105,7 @@ def run() -> None:
         order = ["Kalahari Resources", "Highveld Steelworks", "Sasol Limited",
                  "Cape Coastal Foods", "Durban Port Logistics", "Table Bay Telecom",
                  "Umhlanga Software Co", "Acme Holdings (Pty) Ltd",
-                 "Transnet SOC Ltd", "Veld Capital Partners"]
+                 "Transnet SOC Ltd", "Tugela Capital Partners"]
         for name in order:
             compute_score(db, by_name[name], stage=STAGE)
 

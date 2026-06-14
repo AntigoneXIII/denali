@@ -1,30 +1,28 @@
 // The signature: one semantic risk scale used by the gauge, map, and graph.
-// 0 = calm (teal) ... 100 = critical (red). Piecewise RGB interpolation.
+// Harmonised with the Denali palette — low risk is a cool teal, high risk
+// glows in the brand flame, so the data encoding reinforces the brand.
 
 const STOPS = [
-  { at: 0, rgb: [61, 166, 138] },   // --risk-low
-  { at: 40, rgb: [224, 179, 65] },  // --risk-mod
-  { at: 65, rgb: [224, 134, 65] },  // --risk-elev
-  { at: 100, rgb: [214, 69, 91] },  // --risk-crit
+  { at: 0, rgb: [63, 191, 166] },   // --risk-low  teal
+  { at: 42, rgb: [255, 194, 75] },  // --risk-mod  amber
+  { at: 66, rgb: [255, 122, 26] },  // --risk-elev orange
+  { at: 100, rgb: [245, 50, 10] },  // --risk-crit flame
 ];
 
-function lerp(a, b, t) {
-  return Math.round(a + (b - a) * t);
-}
+function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
 
 export function riskColor(score) {
-  if (score == null) return "#5b6a8c"; // unknown -> faint
+  if (score == null) return "#8c7aa6";
   const s = Math.max(0, Math.min(100, score));
   for (let i = 0; i < STOPS.length - 1; i++) {
-    const lo = STOPS[i];
-    const hi = STOPS[i + 1];
+    const lo = STOPS[i], hi = STOPS[i + 1];
     if (s >= lo.at && s <= hi.at) {
       const t = (s - lo.at) / (hi.at - lo.at || 1);
       const [r, g, b] = lo.rgb.map((c, k) => lerp(c, hi.rgb[k], t));
       return `rgb(${r}, ${g}, ${b})`;
     }
   }
-  return "#d6455b";
+  return "#f5320a";
 }
 
 export function band(score) {

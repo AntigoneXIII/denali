@@ -12,11 +12,14 @@ function Rail({ nav, entities }) {
       <div className="brand" style={{ cursor: "pointer" }} onClick={() => nav("/")}>
         <div className="brand-mark" />
         <div>
-          <div className="brand-name">Veld</div>
+          <div className="brand-name">denali</div>
           <div className="brand-sub">Risk Console</div>
         </div>
       </div>
       <SearchBar onSelect={(id) => nav(`/app/entity/${id}`)} />
+      <button className="btn ghost sm" style={{ width: "100%", marginTop: 12 }} onClick={() => nav("/app/currency")}>
+        Currency tracker →
+      </button>
       <hr className="divider" />
       <div className="eyebrow" style={{ marginBottom: 10 }}>Highest risk</div>
       {top.map((e) => (
@@ -50,8 +53,8 @@ export default function Dashboard() {
     <div className="shell">
       <Rail nav={nav} entities={entities} />
       <main className="main">
-        <div className="eyebrow" style={{ marginBottom: 6 }}>Portfolio overview</div>
-        <h1 style={{ fontSize: 28, marginBottom: 22 }}>Counterparty risk monitor</h1>
+        <div className="eyebrow" style={{ marginBottom: 8 }}>Portfolio overview</div>
+        <h1 style={{ fontSize: 30, marginBottom: 24 }}>Counterparty risk monitor</h1>
 
         <div className="grid-3" style={{ marginBottom: 18 }}>
           <div className="panel" style={{ padding: 18 }}>

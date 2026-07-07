@@ -124,3 +124,17 @@ def fetch_tone_timeline(entity_name: str, *, timespan: str = "6m", session=None)
     r = s.get(GDELT_DOC_URL, params=params, timeout=30)
     r.raise_for_status()
     return r.json()
+
+
+def fetch_volume_timeline(entity_name: str, *, timespan: str = "6m", session=None) -> dict[str, Any]:
+    import requests
+    s = session or requests
+    params = {
+        "query": build_query(entity_name),
+        "mode": "timelinevol",
+        "format": "json",
+        "timespan": timespan,
+    }
+    r = s.get(GDELT_DOC_URL, params=params, timeout=30)
+    r.raise_for_status()
+    return r.json()

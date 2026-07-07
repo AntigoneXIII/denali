@@ -48,3 +48,30 @@ def test_parse_tone_timeline():
 
 def test_parse_volume_timeline_empty():
     assert gdelt.parse_volume_timeline({}) == []
+
+
+class _FakeResp:
+    def __init__(self, payload):
+        self._payload = payload
+
+    def raise_for_status(self):
+        return None
+
+    def json(self):
+        return self._payload
+
+
+class _FakeSession:
+    def __init__(self):
+        self.last_params = None
+
+    def get(self, url, params=None, timeout=30):
+        self.last_params = params
+        return _FakeResp({"timeline": []})
+
+
+def test_fetch_volume_timeline_uses_expected_mode():
+    fake = _FakeSession()
+    gdelt.fetch_volume_timeline("Acme", session=fake)
+    assert fake.last_params["mode"] == "timelinevol"
+    assert fake.last_params["format"] == "json"

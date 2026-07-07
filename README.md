@@ -86,8 +86,11 @@ just the `frontend/` folder).
 ```bash
 cd backend
 python -m scripts.run_ingest gdelt              # adverse media (no key needed)
+python -m scripts.run_ingest opensanctions      # screening matches (free/non-commercial)
 python -m scripts.run_ingest eskomsepush        # needs ESKOMSEPUSH_TOKEN
 python -m scripts.run_ingest comtrade 2023 M    # needs COMTRADE_KEY
+python -m scripts.run_ingest score              # recompute risk_scores from latest signals
+python -m scripts.run_ingest full 2023 M        # run full pipeline, skipping key-gated sources
 ```
 
 ## The scoring model
